@@ -90,6 +90,28 @@ const FullScreenCardView = ({
   });
 
   useEffect(() => {
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (!metaThemeColor) return;
+
+    const isDarkMode = document.documentElement.classList.contains("dark");
+    const defaultColor = isDarkMode ? "#0f172a" : "#ffffff";
+
+    if (toggleGradient && isDarkMode) {
+      metaThemeColor.setAttribute("content", "#0a0a0a");
+    } else {
+      metaThemeColor.setAttribute("content", defaultColor);
+    }
+
+    return () => {
+      const currentIsDark = document.documentElement.classList.contains("dark");
+      metaThemeColor.setAttribute(
+        "content",
+        currentIsDark ? "#0f172a" : "#ffffff",
+      );
+    };
+  }, [toggleGradient]);
+
+  useEffect(() => {
     if (divRef.current) {
       divRef.current.addEventListener("scroll", handleScroll, true);
 
@@ -158,7 +180,11 @@ const FullScreenCardView = ({
   }, [fullScreenCardData, handleEditCardButtonClick]);
 
   const handleToggleBgColor = useCallback(() => {
-    setToggleGradient((pre) => !pre);
+    setToggleGradient((prev) => {
+      const next = !prev;
+      localStorage.setItem("toggleColor", JSON.stringify(next));
+      return next;
+    });
     if (toggleGradient) {
       handlePlayAudio("switchOnAudioSound");
     } else {
@@ -217,7 +243,7 @@ const FullScreenCardView = ({
         }}
         className={`fixed inset-0  ${
           toggleGradient
-            ? "dark:bg-BgDarkModeSmall dark:lg:bg-BgForDarkMode lg:bg-lightBg  bg-lightBgSmall"
+            ? "dark:bg-none dark:bg-[#0a0a0a] fullscreen-black-bg lg:bg-lightBg bg-lightBgSmall"
             : "dark:bg-slate-900 bg-white"
         }     z-[80] flex flex-col items-center outline-none `}
       >
@@ -263,7 +289,7 @@ const FullScreenCardView = ({
                   duration: 0.25,
                   ease: "easeOut",
                 }}
-                className={`flex-1`}
+                className="flex-1 fullscreen-note-typography"
               >
                 <NoteSection
                   note={fullScreenCardData?.note ?? []}

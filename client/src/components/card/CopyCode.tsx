@@ -36,7 +36,7 @@ const CopyCode = ({ code, variant }: Props) => {
       contentEditable={false}
       className={twMerge(
         variant === "preview"
-          ? "dark:bg-slate-800 bg-gray-300 w-full h-7 rounded-tl-md rounded-tr-md absolute top-0 left-0 flex items-center justify-end"
+          ? "code-block-header dark:bg-slate-800 bg-gray-300 w-full h-7 rounded-tl-md rounded-tr-md absolute top-0 left-0 flex items-center justify-end"
           : "absolute top-2 right-3 border border-gray-200  dark:bg-slate-900 dark:border-slate-600 bg-white  hover:bg-gray-50 dark:hover:bg-slate-800 rounded-md"
       )}
     >

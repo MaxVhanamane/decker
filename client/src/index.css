@@ -124,12 +124,73 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
 
   }
 
 
+
+  .fullscreen-note-typography {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgb(55 65 81);
+  }
+
+  .dark .fullscreen-note-typography {
+    color: rgb(209 213 219);
+  }
+
+  .fullscreen-note-typography p {
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .fullscreen-note-typography h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: -0.02em;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgb(229 231 235);
+    color: rgb(17 24 39);
+  }
+
+  .dark .fullscreen-note-typography h2 {
+    border-bottom-color: rgb(51 65 85);
+    color: rgb(243 244 246);
+  }
+
+  .fullscreen-note-typography h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: rgb(17 24 39);
+  }
+
+  .dark .fullscreen-note-typography h3 {
+    color: rgb(243 244 246);
+  }
+
+  .fullscreen-note-typography li {
+    line-height: 1.75;
+    margin-bottom: 0.375rem;
+  }
+
+  .dark .fullscreen-black-bg .code-block-view {
+    background-color: #141414 !important;
+  }
+
+  .dark .fullscreen-black-bg .code-block-header {
+    background-color: #1f1f1f !important;
+  }
 
   .scrollbar-hide {
     scrollbar-width: none;

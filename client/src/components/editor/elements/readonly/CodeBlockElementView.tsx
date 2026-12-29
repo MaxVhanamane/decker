@@ -57,7 +57,7 @@ export const CodeBlockElementView: React.FC<CodeBlockProps> = ({
       : { visibleCode: code, lastVisibleLineIndex: -1 };
 
   return (
-    <div className="relative font-mono text-sm leading-5 !my-6  !pt-[52px] dark:bg-[#09101F] bg-gray-100 rounded-md !p-6 min-h-[5rem]">
+    <div className="code-block-view relative font-mono text-sm leading-5 !my-6  !pt-[52px] dark:bg-[#09101F] bg-gray-100 rounded-md !p-6 min-h-[5rem]">
       {visibleCode.map((line, idx) => {
         return (
           <div

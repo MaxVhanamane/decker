@@ -52,7 +52,9 @@ function Deck() {
 
   const { mutate: pinDeck } = usePinDeck();
 
-  const [isDecksStateReady, setIsDecksStateReady] = useState(false);
+  const [isDecksStateReady, setIsDecksStateReady] = useState(() =>
+    Boolean(allDecks)
+  );
   const [openEditDeckModal, setOpenEditDeckModal] = useState<boolean>(false);
   const [editData, setEditData] = useState({ deckId: "", title: "" });
 
