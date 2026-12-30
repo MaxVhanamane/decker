@@ -105,7 +105,7 @@ const Toast = ({
     const paragraph = paragraphRef.current;
     if (paragraph) {
       const lineHeight = parseInt(
-        window.getComputedStyle(paragraph).lineHeight
+        window.getComputedStyle(paragraph).lineHeight,
       );
       const elementHeight = paragraph?.clientHeight;
       // If element height is greater than line height, text is on multiple lines
@@ -143,7 +143,7 @@ const Toast = ({
       const progressElement = progressBarRef.current;
 
       // Create animation using Web Animations API
-      progressElement.animate([{ width: "100%" }, { width: "0%" }], {
+      progressElement.animate([{ width: "0%" }, { width: "100%" }], {
         duration: autoHideDuration,
         easing: "linear",
         fill: "forwards",
@@ -219,10 +219,10 @@ const Toast = ({
               ? severity === "error"
                 ? "bg-red-500"
                 : severity === "success"
-                ? "bg-green-500"
-                : severity === "warning"
-                ? "bg-yellow-400"
-                : "bg-sky-500"
+                  ? "bg-green-500"
+                  : severity === "warning"
+                    ? "bg-yellow-400"
+                    : "bg-sky-500"
               : "bg-gray-50"
           }`}
           style={{ width: "100%" }}

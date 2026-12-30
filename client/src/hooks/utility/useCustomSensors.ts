@@ -1,13 +1,10 @@
-import { KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { KeyboardSensor, MouseSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { useRef } from "react";
 
 const useCustomSensors = () => {
     const sensors = useRef([
-        useSensor(PointerSensor, {
+        useSensor(MouseSensor, {
             activationConstraint: {
-                // Increase from 4 to 10. This gives your finger enough 
-                // "wiggle room" to swipe down vertically without accidentally 
-                // triggering a drag from horizontal movement.
                 distance: 10
             }
         }),
