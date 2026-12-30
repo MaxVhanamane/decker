@@ -18,11 +18,11 @@ export default function configurePassport() {
         // Passport.js automatically extracts the username and password from req.body and places them into this function.
         async function (username, password, done) {
             try {
-                const user = await User.findOne({ email: username });
+                const normalizedEmail = typeof username === "string" ? username.trim().toLowerCase() : "";
+                const user = await User.findOne({ email: normalizedEmail });
 
-                // If we don't find any user then we will throw an error. we can receive this error using error.message in login route.
                 if (!user) {
-                    return done(new Error("User with this email doesn't exist!"));
+                    return done(new Error("Invalid email or password."));
                 }
 
                 // Check if user is registered with Google Auth
@@ -37,7 +37,7 @@ export default function configurePassport() {
                     if (result === true) {
                         return done(null, user!); // If password matches we will send the user
                     } else {
-                        return done(null, false, { message: "Incorrect password!" }); // If password doesn't match, report a failed authentication attempt.
+                        return done(null, false, { message: "Invalid email or password." }); // If password doesn't match, report a failed authentication attempt.
                     }
                 });
             } catch (error) {

@@ -6,7 +6,8 @@ import ForgotPasswordOTP from "../models/forgotpasswordotps";
 
 export const changePassword = async (req: Request, res: Response) => {
   try {
-    const { email, newPassword } = req.body;
+    const { newPassword } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
     const otp = Number(req.body.otp);
 
     if (

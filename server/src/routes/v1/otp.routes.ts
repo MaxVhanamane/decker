@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { fetchUserDetails } from "../../middlewares/fetchUserDetails";
+import { otpLimiter } from "../../middlewares/rateLimiter";
 import {
   generateOtp,
   verifyOtp,
@@ -11,11 +12,11 @@ import {
 
 const router = Router();
 
-router.post("/generate", generateOtp);
-router.post("/verify", verifyOtp);
-router.post("/forgot-password/generate", generateForgetPasswordOtp);
-router.post("/forgot-password/verify", verifyForgotPasswordOtp);
-router.post("/account-deletion/generate", fetchUserDetails, generateAccountDeletionOtp);
-router.post("/account-deletion/verify", fetchUserDetails, verifyAccountDeletionOtp);
+router.post("/generate", otpLimiter, generateOtp);
+router.post("/verify", otpLimiter, verifyOtp);
+router.post("/forgot-password/generate", otpLimiter, generateForgetPasswordOtp);
+router.post("/forgot-password/verify", otpLimiter, verifyForgotPasswordOtp);
+router.post("/account-deletion/generate", fetchUserDetails, otpLimiter, generateAccountDeletionOtp);
+router.post("/account-deletion/verify", fetchUserDetails, otpLimiter, verifyAccountDeletionOtp);
 
 export default router;

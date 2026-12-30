@@ -1,5 +1,6 @@
 import { Router } from "express";
 import passport from "passport";
+import { authLimiter } from "../../middlewares/rateLimiter";
 import {
   handleLoginSuccess,
   handleLoginFailure,
@@ -12,7 +13,7 @@ import {
 
 const router = Router();
 
-router.post("/login", passport.authenticate("local", { failWithError: true }), handleLoginSuccess, handleLoginFailure);
+router.post("/login", authLimiter, passport.authenticate("local", { failWithError: true }), handleLoginSuccess, handleLoginFailure);
 router.get("/google", googleAuth);
 
 router.get(
@@ -25,6 +26,6 @@ router.get(
   googleCallbackSuccess
 );
 router.post("/logout", logout);
-router.post("/signup", signup);
+router.post("/signup", authLimiter, signup);
 
 export default router;

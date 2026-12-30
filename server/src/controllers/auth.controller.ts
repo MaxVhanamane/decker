@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import crypto from "crypto";
 import passport from "passport";
 import bcrypt from "bcryptjs";
 import User from "../models/user";
@@ -20,7 +21,7 @@ export const handleLoginFailure = (error: any, req: Request, res: Response, next
 };
 
 export const googleAuth = (req: Request, res: Response, next: NextFunction) => {
-  req.session.state = Math.random().toString(36).substring(7); // Generate random state
+  req.session.state = crypto.randomBytes(32).toString("hex"); // Generate cryptographically secure state
   passport.authenticate("google", {
     scope: ["profile", "email"],
     state: req.session.state, // Pass the state parameter
@@ -70,7 +71,8 @@ export const logout = (req: Request, res: Response, next: NextFunction) => {
 };
 
 export const signup = async (req: Request, res: Response) => {
-  const { username, email, password, otp } = req?.body;
+  const { username, password, otp } = req?.body;
+  const email = typeof req?.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
 
   if (!username || !password || !email || otp === undefined || otp === null) {
     return res.status(400).json({

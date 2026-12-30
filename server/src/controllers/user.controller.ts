@@ -65,6 +65,16 @@ export const deleteAccount = async (req: Request, res: Response) => {
 
       const userId = userInfo._id;
 
+      // Collect all deckIds owned by this user so we can delete their cards without needing an email field on CardSchema.
+      const deckIds = await DeckModel.distinct("deckId", { email: userId }).session(session);
+
+      if (deckIds.length > 0) {
+        await CardModel.deleteMany(
+          { deckId: { $in: deckIds } },
+          { session }
+        );
+      }
+
       // These collections reference the user's ObjectId.
       await DeckModel.deleteMany(
         { email: userId },
@@ -72,11 +82,6 @@ export const deleteAccount = async (req: Request, res: Response) => {
       );
 
       await ChapterModel.deleteMany(
-        { email: userId },
-        { session }
-      );
-
-      await CardModel.deleteMany(
         { email: userId },
         { session }
       );

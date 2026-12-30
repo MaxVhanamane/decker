@@ -7,8 +7,7 @@
     "dev": "tsx watch src/app.ts",
     "start": "node ./build/src/app.js",
     "type-check": "tsc --noEmit",
-    "build": "tsc -p .",
-    "vercel-build": "true"
+    "build": "tsc -p ."
   },
   "dependencies": {
     "@types/compression": "^1.7.5",
@@ -19,8 +18,10 @@
     "cors": "^2.8.5",
     "dotenv": "^16.0.3",
     "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
     "express-session": "^1.17.3",
     "fractional-indexing-jittered": "^1.0.0",
+    "helmet": "^9.0.0",
     "mongoose": "^8.17.0",
     "nodemailer": "6.9.9",
     "passport": "^0.6.0",
@@ -33,7 +34,6 @@
     "@types/cors": "^2.8.13",
     "@types/express": "^4.17.21",
     "@types/express-session": "^1.17.5",
-    "@types/mongoose": "^5.11.97",
     "@types/node": "^18.11.12",
     "@types/nodemailer": "^6.4.7",
     "@types/passport": "^1.0.11",
